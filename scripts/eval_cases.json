@@ -1,0 +1,337 @@
+{
+  "cases": [
+    {
+      "id": 1,
+      "cat": "找片",
+      "q": "今晚有什么片子？",
+      "tools": [],
+      "keywords": [],
+      "tools_any": [
+        "search_movies",
+        "get_recommendations"
+      ]
+    },
+    {
+      "id": 2,
+      "cat": "找片",
+      "q": "明天有什么科幻片？",
+      "tools": [
+        "search_movies"
+      ],
+      "keywords": []
+    },
+    {
+      "id": 3,
+      "cat": "找片",
+      "q": "有没有动画电影在映？",
+      "tools": [
+        "search_movies"
+      ],
+      "keywords": []
+    },
+    {
+      "id": 4,
+      "cat": "找片",
+      "q": "有没有沈腾演的片子？",
+      "tools": [
+        "search_movies"
+      ],
+      "keywords": []
+    },
+    {
+      "id": 5,
+      "cat": "找片",
+      "q": "最近有什么新片可以看？",
+      "tools": [],
+      "keywords": [],
+      "tools_any": [
+        "search_movies",
+        "get_recommendations"
+      ]
+    },
+    {
+      "id": 6,
+      "cat": "找片",
+      "q": "推荐一部喜剧吧",
+      "tools": [],
+      "keywords": [],
+      "tools_any": [
+        "search_movies",
+        "get_recommendations"
+      ]
+    },
+    {
+      "id": 7,
+      "cat": "找片",
+      "q": "现在有武侠片吗？",
+      "tools": [
+        "search_movies"
+      ],
+      "keywords": []
+    },
+    {
+      "id": 8,
+      "cat": "找片",
+      "q": "有没有适合带小孩看的？",
+      "tools": [],
+      "keywords": [],
+      "tools_any": [
+        "search_movies",
+        "get_recommendations"
+      ]
+    },
+    {
+      "id": 9,
+      "cat": "查场次",
+      "q": "《流浪地球2》今天有场吗？",
+      "tools": [
+        "search_movies",
+        "list_screenings"
+      ],
+      "keywords": [
+        "流浪地球2"
+      ]
+    },
+    {
+      "id": 10,
+      "cat": "查场次",
+      "q": "《疯狂动物城2》明天几点的？",
+      "tools": [
+        "search_movies",
+        "list_screenings"
+      ],
+      "keywords": [
+        "疯狂动物城2"
+      ]
+    },
+    {
+      "id": 11,
+      "cat": "查场次",
+      "q": "《哪吒之魔童闹海》后天有排片吗？",
+      "tools": [
+        "search_movies",
+        "list_screenings"
+      ],
+      "keywords": [
+        "哪吒"
+      ]
+    },
+    {
+      "id": 12,
+      "cat": "查场次",
+      "q": "《唐探1900》晚上有场吗？",
+      "tools": [
+        "search_movies",
+        "list_screenings"
+      ],
+      "keywords": [
+        "唐探"
+      ]
+    },
+    {
+      "id": 13,
+      "cat": "查场次",
+      "q": "《阿凡达：火与烬》明天有吗？",
+      "tools": [
+        "search_movies",
+        "list_screenings"
+      ],
+      "keywords": [
+        "阿凡达"
+      ]
+    },
+    {
+      "id": 14,
+      "cat": "查场次",
+      "q": "《碟中谍8：最终清算》这几天有场吗？",
+      "tools": [
+        "search_movies",
+        "list_screenings"
+      ],
+      "keywords": [
+        "碟中谍"
+      ]
+    },
+    {
+      "id": 15,
+      "cat": "查场次",
+      "q": "《你好，李焕英》今天还有座吗？",
+      "tools": [
+        "search_movies"
+      ],
+      "keywords": [
+        "李焕英"
+      ]
+    },
+    {
+      "id": 16,
+      "cat": "查场次",
+      "q": "《熊出没·重启未来》明天下午有吗？",
+      "tools": [
+        "search_movies",
+        "list_screenings"
+      ],
+      "keywords": [
+        "熊出没"
+      ]
+    },
+    {
+      "id": 17,
+      "cat": "口碑",
+      "q": "《流浪地球2》口碑怎么样？",
+      "tools": [
+        "search_movies",
+        "get_movie_reviews"
+      ],
+      "keywords": [
+        "流浪地球"
+      ]
+    },
+    {
+      "id": 18,
+      "cat": "口碑",
+      "q": "《哪吒之魔童闹海》好看吗？",
+      "tools": [
+        "search_movies",
+        "get_movie_reviews"
+      ],
+      "keywords": [
+        "哪吒"
+      ]
+    },
+    {
+      "id": 19,
+      "cat": "口碑",
+      "q": "《超人》评价怎么样？",
+      "tools": [
+        "search_movies",
+        "get_movie_reviews"
+      ],
+      "keywords": [
+        "超人"
+      ]
+    },
+    {
+      "id": 20,
+      "cat": "口碑",
+      "q": "《疯狂动物城2》值不值得看？",
+      "tools": [
+        "search_movies",
+        "get_movie_reviews"
+      ],
+      "keywords": [
+        "疯狂动物城"
+      ]
+    },
+    {
+      "id": 21,
+      "cat": "口碑",
+      "q": "《阿凡达：火与烬》评论区怎么说？",
+      "tools": [
+        "search_movies",
+        "get_movie_reviews"
+      ],
+      "keywords": [
+        "阿凡达"
+      ]
+    },
+    {
+      "id": 22,
+      "cat": "购票",
+      "q": "《流浪地球2》帮我买两张，要中间的",
+      "tools": [
+        "search_movies",
+        "list_screenings"
+      ],
+      "keywords": [],
+      "draft": true
+    },
+    {
+      "id": 23,
+      "cat": "购票",
+      "q": "《你好，李焕英》来一张后排的",
+      "tools": [
+        "search_movies"
+      ],
+      "keywords": [],
+      "draft": false
+    },
+    {
+      "id": 24,
+      "cat": "购票",
+      "q": "《哪吒之魔童闹海》三张，前排",
+      "tools": [
+        "search_movies",
+        "list_screenings"
+      ],
+      "keywords": [],
+      "draft": true
+    },
+    {
+      "id": 25,
+      "cat": "购票",
+      "q": "《唐探1900》两张票",
+      "tools": [
+        "search_movies",
+        "list_screenings"
+      ],
+      "keywords": [],
+      "draft": true
+    },
+    {
+      "id": 26,
+      "cat": "规则",
+      "q": "退票要提前多久，手续费怎么算？",
+      "tools": [
+        "qa"
+      ],
+      "keywords": [
+        "退"
+      ]
+    },
+    {
+      "id": 27,
+      "cat": "规则",
+      "q": "儿童票怎么收费？",
+      "tools": [
+        "qa"
+      ],
+      "keywords": [
+        "儿童"
+      ]
+    },
+    {
+      "id": 28,
+      "cat": "规则",
+      "q": "发票怎么开？",
+      "tools": [
+        "qa"
+      ],
+      "keywords": [
+        "发票"
+      ]
+    },
+    {
+      "id": 29,
+      "cat": "规则",
+      "q": "会员积分怎么抵扣？",
+      "tools": [
+        "qa"
+      ],
+      "keywords": [
+        "积分"
+      ]
+    },
+    {
+      "id": 30,
+      "cat": "规则",
+      "q": "可以带宠物进场吗？",
+      "tools": [
+        "qa"
+      ],
+      "keywords": [
+        "宠物"
+      ]
+    }
+  ]
+}

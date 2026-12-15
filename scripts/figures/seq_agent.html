@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 26px 0 30px; background: #ffffff;
+    font-family: "Microsoft YaHei", "SimHei", "PingFang SC", sans-serif;
+    color: #1a1a1a;
+  }
+  #canvas { position: relative; width: 1200px; margin: 0 auto; }
+  .lifeline { position: absolute; width: 0; border-left: 1px dashed #b8b8b8; }
+  .actor {
+    position: absolute; height: 46px; line-height: 20px;
+    padding: 4px 6px; text-align: center; font-size: 13px; font-weight: 600;
+    background: #f7f7f7; border: 1px solid #4a4a4a; border-radius: 3px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .actor .sub { font-weight: 400; color: #6b6b6b; font-size: 10.5px; line-height: 13px; }
+  .actor .nm { line-height: 17px; }
+  .msg-line { position: absolute; height: 1px; background: #555; }
+  .head {
+    position: absolute; width: 0; height: 0;
+    border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+  }
+  .head.right { border-left: 8px solid #555; }
+  .head.left  { border-right: 8px solid #555; }
+  .label {
+    position: absolute; font-size: 12.5px; line-height: 17px; text-align: center;
+    color: #222; padding: 0 4px;
+  }
+  .label code { font-family: Consolas, "Courier New", monospace; font-size: 11.5px; color: #8a1020; }
+  .phase {
+    position: absolute; left: 0; right: 0; font-size: 12px; color: #7a7a7a;
+    border-top: 1px solid #e2e2e2; padding-top: 4px;
+  }
+  .note {
+    position: absolute; left: 120px; width: 960px; font-size: 12px; line-height: 19px;
+    color: #444; background: #fafafa; border-left: 3px solid #8a1020; padding: 8px 12px;
+  }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<script>
+const actors = [
+  { name: "用户" },
+  { name: "前端", sub: "AiAssistant.vue" },
+  { name: "AiAgentController" },
+  { name: "AiChatService" },
+  { name: "大模型", sub: "DeepSeek" },
+  { name: "工具层", sub: "排片/座位/订单" }
+];
+
+// 参与者横坐标与箭头行
+const X = [80, 296, 512, 728, 944, 1120];
+const BOX_W = 150, BOX_H = 48, TOP = 0, ROW = 58;
+const START_Y = 96;
+
+const steps = [
+  { phase: "① 问答与工具调用（最多 6 轮）" },
+  { from: 0, to: 1, text: "输入「《流浪地球2》明天两张，要中间」" },
+  { from: 1, to: 2, text: "<code>POST /api/ai/agent/chat/stream</code>（建立 SSE 连接）" },
+  { from: 2, to: 3, text: "chat(question, sessionId)" },
+  { from: 3, to: 4, text: "第 1 轮：系统提示词 + 6 个工具描述" },
+  { from: 4, to: 3, text: "tool_calls：list_screenings(影片, 日期)", dashed: true },
+  { from: 3, to: 5, text: "执行工具，按影片与日期检索场次" },
+  { from: 5, to: 4, text: "场次列表（时间 / 影厅 / 余座 / 票价）", dashed: true, via: 3 },
+  { from: 3, to: 4, text: "第 2 轮：把工具结果回填进 messages" },
+  { from: 4, to: 3, text: "最终回答：候选场次 + 追问座位偏好", dashed: true },
+  { from: 3, to: 1, text: "SSE 推送 step / delta / meta / done" },
+  { from: 1, to: 0, text: "气泡逐字渲染，场次卡片可直接点选" },
+  { phase: "② 生成购票草稿" },
+  { from: 0, to: 1, text: "「就 16:00 这场，中间的位置」" },
+  { from: 1, to: 2, text: "<code>POST /api/ai/agent/order</code>" },
+  { from: 2, to: 3, text: "draftOrder(场次, 张数, 分区)" },
+  { from: 3, to: 5, text: "按分区取连续座位，写入 pending 订单" },
+  { from: 5, to: 3, text: "orderId + 座位号 + 金额", dashed: true },
+  { from: 3, to: 1, text: "返回订单摘要" },
+  { from: 1, to: 0, text: "跳转 <code>/payment/{orderId}</code> 完成支付" }
+];
+
+const canvas = document.getElementById("canvas");
+let y = START_Y;
+const rows = [];
+
+steps.forEach(s => {
+  if (s.phase) {
+    rows.push({ type: "phase", text: s.phase, y: y - 34 });
+    y += 14;
+  } else {
+    rows.push({ type: "msg", ...s, y: y });
+    y += ROW;
+  }
+});
+const bottom = y + 10;
+canvas.style.height = (bottom + 96) + "px";
+
+// 参与者与生命线
+actors.forEach((a, i) => {
+  const box = document.createElement("div");
+  box.className = "actor";
+  box.style.left = (X[i] - BOX_W / 2) + "px";
+  box.style.top = TOP + "px";
+  box.style.width = BOX_W + "px";
+  box.style.height = BOX_H + "px";
+  box.innerHTML = '<div class="nm">' + a.name + '</div>' +
+    (a.sub ? '<div class="sub">' + a.sub + '</div>' : '');
+  canvas.appendChild(box);
+
+  const line = document.createElement("div");
+  line.className = "lifeline";
+  line.style.left = X[i] + "px";
+  line.style.top = (TOP + BOX_H) + "px";
+  line.style.height = (bottom - TOP - BOX_H) + "px";
+  canvas.appendChild(line);
+});
+
+// 箭头与文字
+rows.forEach(r => {
+  if (r.type === "phase") {
+    const p = document.createElement("div");
+    p.className = "phase";
+    p.style.top = r.y + "px";
+    p.textContent = r.text;
+    canvas.appendChild(p);
+    return;
+  }
+  const x1 = X[r.from], x2 = X[r.to];
+  const left = Math.min(x1, x2), w = Math.abs(x2 - x1);
+  const line = document.createElement("div");
+  line.className = "msg-line";
+  line.style.left = left + "px";
+  line.style.top = r.y + "px";
+  line.style.width = w + "px";
+  line.style.background = r.dashed ? "#8a8a8a" : "#555";
+  canvas.appendChild(line);
+
+  const head = document.createElement("div");
+  head.className = "head " + (x2 > x1 ? "right" : "left");
+  head.style.left = (x2 > x1 ? x2 - 8 : x2) + "px";
+  head.style.top = (r.y - 4) + "px";
+  canvas.appendChild(head);
+
+  const lb = document.createElement("div");
+  lb.className = "label";
+  const cx = (x1 + x2) / 2;
+  const half = Math.max(170, w / 2 + 30);
+  lb.style.left = (cx - half) + "px";
+  lb.style.width = (half * 2) + "px";
+  lb.style.top = (r.y - 20) + "px";
+  lb.innerHTML = r.text;
+  canvas.appendChild(lb);
+});
+
+// 说明
+const note = document.createElement("div");
+note.className = "note";
+note.style.top = (bottom + 14) + "px";
+note.innerHTML = "说明：工具调用循环上限 6 轮，超出后带已有信息作答；" +
+  "检索类工具返回空结果时直接告知用户「没有排片」，不凭记忆编造场次；" +
+  "草稿订单为 <code>pending</code> 状态，不锁座，需用户进入支付页确认。";
+canvas.appendChild(note);
+</script>
+</body>
+</html>
