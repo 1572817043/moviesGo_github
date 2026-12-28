@@ -138,7 +138,7 @@ VITE_COS_BASE=https://moviego-1552446691.cos.ap-guangzhou.myqcloud.com/movie_upl
 
 ## 推荐系统（特色功能）
 
-片库 231 部（含 2026 年 12 月新片 20 部；231 张真实海报，206 张来自豆瓣抓取），125 个用户、4008 条观影记录、**5226 条影评**（每部 20–39 条，覆盖全部片库）。
+片库 231 部（含 2026 年 12 月新片 20 部；231 张真实海报，206 张来自豆瓣抓取），125 个用户、4008 条观影记录、**6273 条豆瓣真实短评**（覆盖 226 部影片，每部约 20–28 条）。
 
 | 模块 | 说明 |
 |------|------|
@@ -184,7 +184,7 @@ VITE_COS_BASE=https://moviego-1552446691.cos.ap-guangzhou.myqcloud.com/movie_upl
 **环境要求**：JDK 21+、Maven 3.9+、MySQL 8.0+、Node.js 18+（可选 Python 3.9+ 跑冒烟脚本）。
 
 ```bash
-# 1. 建库并导入数据（database/movie_db.sql，3.2 MB，231 部影片 / 129 个用户 / 6201 场次 / 5226 条影评）
+# 1. 建库并导入数据（database/movie_db.sql，4.5 MB，231 部影片 / 129 个用户 / 6201 场次 / 6273 条真实影评）
 mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS movie_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
 mysql -u root -p movie_db < database/movie_db.sql
 
@@ -206,8 +206,8 @@ cd frontend && npm install && npm run dev
 | 角色 | 账号 | 说明 |
 |---|---|---|
 | 管理员 | `Admin` | 登录后台 `/admin`，管理影片/排片/订单/发票/AI 配置 |
-| 普通用户 | `体验用户1255` | 有订单、券包、收藏、观影记录，适合演示完整用户中心 |
-| 普通用户 | `许南枝`、`TestUser` | 演示账号；其余 120+ 用户来自推荐数据初始化，密码同为 `123456` |
+| 普通用户 | `電波怪獸` | 有订单、券包、收藏，适合演示订单与票券流程 |
+| 普通用户 | `陆支羽`、`亲爱滴么么哒` | 拥有 40+ 条观影记录与历史订单，适合演示个性化推荐与完整用户中心；其余 120+ 用户昵称同步自真实影迷，密码同为 `123456` |
 
 **AI 配置**：为安全起见，仓库中的 `database/movie_db.sql` 已清空 `ai_provider_config.api_key`（原密钥未上传）。
 导入后请用管理员登录 →「AI 服务商」填写自己的 DeepSeek（或兼容 OpenAI 协议）API Key 并点击「测试连接」；
